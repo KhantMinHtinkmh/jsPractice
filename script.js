@@ -1,3 +1,6 @@
+import add from "./math.mjs";
+
+
 function twice(num, addFunction){
     let result = addFunction(num) * 2
     console.log(result)
@@ -26,7 +29,24 @@ let text = animals.map(animal=> {
 console.log(text);
 
 let nums = [1,2,3,4,5,6,7];
-theNums =  nums.filters((num)=>{
+theNums =  nums.filter((num)=>{
     return num%2 === 0;
 })
 console.log(theNums);
+
+let red = nums.reduce((prev,current)=>
+{
+    return prev + current;
+})
+console.log(red)
+
+
+fetch('https://jsonplaceholder.typicode.com/todos')
+.then((response)=>{
+    response.json().then((data)=>{
+        console.log(data)
+    })
+})
+
+
+console.log(add(2,8))
